@@ -100,6 +100,8 @@ input:focus,select:focus{outline:none;border-color:var(--accent2)}
 /* TESTE */
 .test-box{background:var(--bg3);border:1px solid var(--blue);border-radius:var(--radius2);padding:14px;margin:10px 0}
 .test-box h4{color:var(--blue2);margin-bottom:8px}
+.test-desc-box{display:flex;justify-content:space-between;align-items:center;width:100%}
+
 .dice-result{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0}
 .die{width:48px;height:48px;background:var(--bg4);border:2px solid var(--border2);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:bold;color:var(--accent3);transition:all .3s}
 .die.rolling{animation:spin .4s ease}
@@ -326,6 +328,7 @@ input:focus,select:focus{outline:none;border-color:var(--accent2)}
     <div style="flex:1">
       <div class="combat-area">
         <div class="combat-title">⚔ COMBATE</div>
+	<div class="scene-text" id="combat-scene-text"></div>
         <div id="enemy-list"></div>
         <div class="combat-log" id="combat-log"></div>
         <div class="combat-btns" id="combat-btns"></div>
@@ -337,9 +340,13 @@ input:focus,select:focus{outline:none;border-color:var(--accent2)}
 <!-- TELA: TESTE DE PERÍCIA -->
 <div id="screen-test" class="screen">
   <div class="app-header"><h1 id="test-title">Teste de Perícia</h1></div>
+<div class="scene-text" id="test-scene-text" style="margin-bottom:12px"></div>
   <div id="char-hud-test" class="char-info-mini" style="margin-bottom:12px"></div>
   <div class="test-box">
+    <div class="test-desc-box">
     <h4 id="test-desc">Rolando...</h4>
+    <h4 id="test-dif">Rolando...</h4>
+     </div>
     <div class="dice-result" id="dice-result">
       <div class="die" id="die1">?</div>
       <div class="die" id="die2">?</div>
@@ -927,7 +934,9 @@ function showTest(scene){
   goTo('screen-test');
   renderHUD('char-hud-test');
   document.getElementById('test-title').textContent=scene.title;
-  document.getElementById('test-desc').textContent=`Teste de: ${t.label}`;
+document.getElementById('test-scene-text').textContent = scene.text || '';
+  document.getElementById('test-desc').textContent=`Teste de: ${t.label} `;
+  document.getElementById('test-dif').textContent=`Dificuldade: ${t.dc} `;
   document.getElementById('die1').textContent='?';document.getElementById('die1').className='die';
   document.getElementById('die2').textContent='?';document.getElementById('die2').className='die';
   document.getElementById('total-result').textContent='?';
@@ -1033,6 +1042,7 @@ function startCombat(scene){
   cfg.enemies.forEach(e=>{G.combatState.atkPatternIdx[e.id]=0});
   goTo('screen-combat');
   renderHUD('combat-char-hud');
+ document.getElementById('combat-scene-text').textContent = scene.text || '';
   renderCombat();
   if(cfg.surprise){
     addLog('⚡ ATAQUE SURPRESA! Você age primeiro sem que os inimigos reajam na primeira rodada!','log-success');
